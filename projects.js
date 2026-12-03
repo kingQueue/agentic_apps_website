@@ -10,8 +10,8 @@ const projects = [
     id: "healthcare-operations", name: "Healthcare Operations MCP", date: "2026-12-03",
     kind: "Backend service", icon: "service", accent: "#78e7dc", repo: "healthcare_ops_mcp",
     summary: "A read-only MCP service for CarePath. It gives the app access to synthetic patient records, medication allergies, and scheduling data.",
-    terminal: "GET  /        Human-readable tool schemas\nPOST /mcp     MCP transport\nGET  /healthz Service health",
-    caption: "Documented service endpoints"
+    image: "healthcare-schema.png", caption: "Healthcare Operations MCP tool reference",
+    alt: "The tool reference listing the service’s read-only tools and their purposes."
   },
   {
     id: "management-pipeline", name: "Agentic Management Pipeline", date: "2026-11-27",
@@ -68,7 +68,7 @@ const projects = [
     id: "spacefruit", name: "Spacefruit Garden App", date: "2026-09-29",
     kind: "Garden planning app", icon: "sprout", accent: "#a8fbbd", repo: "spacefruit",
     summary: "Plans a garden plot, recommends crops, and walks the grower through seed loading and simulated planting. The browser app also tracks plots and harvests.",
-    image: "spacefruit-app.png", caption: "Spacefruit Garden App sign-in",
-    alt: "Spacefruit’s local sign-in screen."
+    image: "spacefruit-simulation.png", caption: "Garden dashboard after a simulated planting run",
+    alt: "Spacefruit’s garden dashboard showing nine plants growing and the completed planting plan."
   }
 ];

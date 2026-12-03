@@ -80,7 +80,7 @@ h1:focus { outline: none; }
   box-shadow: 0 0 0 2px var(--violet), 0 0 13px #ba62f7a0, inset 0 0 7px #166d45;
   z-index: 1;
 }
-.entry a { display: flex; align-items: center; justify-content: flex-end; gap: 1rem; position: relative; margin-right: 2.65rem; padding: .42rem; text-align: right; text-decoration: none; border-radius: .6rem; }
+.entry a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; position: relative; margin-right: 2.65rem; padding: .42rem; text-align: right; text-decoration: none; border-radius: .6rem; }
 .entry a::after { content: ""; width: 1.8rem; height: 2px; background: var(--line); position: absolute; top: calc(50% - 1px); left: calc(100% + .15rem); }
 .entry:nth-child(even) a { grid-column: 2; flex-direction: row-reverse; margin: 0 0 0 2.65rem; text-align: left; }
 .entry:nth-child(even) a::after { left: auto; right: calc(100% + .15rem); }
