@@ -1,0 +1,74 @@
+const projects = [
+  {
+    id: "software-factory", name: "Software Factory", date: "2026-12-03",
+    kind: "Local agent workspace", icon: "factory", accent: "#ffbd82", repo: "software_factory",
+    summary: "Turns a software brief into a local Git project. A pixel-art lab shows the workers’ progress, including test output and review decisions.",
+    image: "factory.png", caption: "Live lab replay of a recorded build",
+    alt: "Software Factory’s pixel-art lab with worker stations and an event feed."
+  },
+  {
+    id: "healthcare-operations", name: "Healthcare Operations MCP", date: "2026-12-03",
+    kind: "Backend service", icon: "service", accent: "#78e7dc", repo: "healthcare_ops_mcp",
+    summary: "A read-only MCP service for CarePath. It gives the app access to synthetic patient records, medication allergies, and scheduling data.",
+    terminal: "GET  /        Human-readable tool schemas\nPOST /mcp     MCP transport\nGET  /healthz Service health",
+    caption: "Documented service endpoints"
+  },
+  {
+    id: "management-pipeline", name: "Agentic Management Pipeline", date: "2026-11-27",
+    kind: "Local assistant backend", icon: "graph", accent: "#e4a4ff", repo: "agentic_management_pipeline",
+    summary: "A LangChain and LangGraph backend for a Character Room assistant. It keeps conversation state and project records and supports email drafts, calendar updates, and résumé formatting.",
+    terminal: "GET  /health\nPOST /v1/character-room/messages\nGET  /v1/tools\nGET  /v1/skills\nGET  /v1/rag/documents",
+    caption: "Selected endpoints from the project documentation"
+  },
+  {
+    id: "spacefruit-website", name: "Spacefruit Website", date: "2026-11-24",
+    kind: "Public website", icon: "world", accent: "#a8fbbd", repo: "spacefruit_website",
+    summary: "The public home for the Spacefruit farming robot project, with an interactive 3D garden, prototype tooling, and an overview of how the robot is designed to work.",
+    image: "spacefruit-site.png", caption: "Spacefruit’s live website",
+    alt: "The Spacefruit homepage with the robot project introduction and 3D garden.",
+    url: "https://kingqueue.github.io/spacefruit_website/", action: "Open website"
+  },
+  {
+    id: "drawtolife", name: "DrawtoLife", date: "2026-11-22",
+    kind: "Local CAD tool", icon: "draw", accent: "#ffdc88", repo: "drawtolife",
+    summary: "Turns a photo of a paper drawing into editable geometry. Send the photo from your phone, refine the traced shapes on your PC, and export SVG paths, FreeCAD sketches, or Blender curves.",
+    image: "drawtolife.png", caption: "Tracing and refining a mounting plate",
+    alt: "DrawtoLife workspace showing a mounting plate and circular and elliptical alternatives for its center hole."
+  },
+  {
+    id: "medqueue", name: "MedQueue", date: "2026-11-20",
+    kind: "Windows desktop pilot", icon: "medical", accent: "#82c8ff", repo: "medqueue",
+    summary: "A Windows pilot for clinic downtime. Staff can check patients in, collect form signatures, and queue chart updates when the cloud charting system is unavailable.",
+    image: "medqueue.png", caption: "MedQueue training workspace",
+    alt: "MedQueue’s Windows interface in a fictional training clinic.",
+    url: "https://github.com/kingQueue/medqueue#install", action: "Windows installer"
+  },
+  {
+    id: "partmap", name: "Partmap", date: "2026-10-24",
+    kind: "Local hardware workspace", icon: "circuit", accent: "#ffb687", repo: "partsmapper",
+    summary: "A browser-based workbench for laying out hardware, mapping pin-to-pin wiring, and keeping a parts inventory as a project changes.",
+    image: "partmap.png", caption: "Partmap’s PCB workspace",
+    alt: "Partmap interface showing a PCB component layout."
+  },
+  {
+    id: "character-room", name: "Character Room", date: "2026-10-18",
+    kind: "Local AI chat", icon: "chat", accent: "#f2a4d6", repo: "Chatapp",
+    summary: "A private chat app for creating characters and running one-on-one or group conversations with local Ollama models. Each character can have its own voice, model, and role.",
+    image: "character-room.png", caption: "Character Room with its starter library",
+    alt: "Character Room’s local chat interface and starter characters."
+  },
+  {
+    id: "spacefruit-runtime", name: "Spacefruit Robot Runtime", date: "2026-10-10",
+    kind: "Robotics firmware prototype", icon: "robot", accent: "#b0b9ff", repo: "spacefruit_robot",
+    summary: "A C++ and FreeRTOS simulation for the Spacefruit robot on Raspberry Pi OS. It exercises the mission sequence from plan confirmation and seed loading through planting, care checks, harvesting, and replanting.",
+    terminal: "sample=1 moisture=20 pump=1 valid=1\nsample=2 moisture=35 pump=1 valid=1\nsample=3 moisture=50 pump=0 valid=1\nsample=4 moisture=101 pump=0 valid=0",
+    caption: "Example console output from the project README"
+  },
+  {
+    id: "spacefruit", name: "Spacefruit Garden App", date: "2026-09-29",
+    kind: "Garden planning app", icon: "sprout", accent: "#a8fbbd", repo: "spacefruit",
+    summary: "Plans a garden plot, recommends crops, and walks the grower through seed loading and simulated planting. The browser app also tracks plots and harvests.",
+    image: "spacefruit-app.png", caption: "Spacefruit Garden App sign-in",
+    alt: "Spacefruit’s local sign-in screen."
+  }
+];
