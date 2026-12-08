@@ -56,10 +56,21 @@ h1:focus { outline: none; }
   background: radial-gradient(ellipse at center, #ce7f2022 0%, transparent 68%);
   pointer-events: none;
 }
+.oak-tree {
+  position: absolute;
+  z-index: -1;
+  width: min(100%, 76.25rem);
+  height: auto;
+  top: 50%;
+  left: 46%;
+  translate: -50% -50%;
+  opacity: .34;
+  pointer-events: none;
+}
 .intro { grid-column: 1; grid-row: 2; padding-left: clamp(0rem, 3vw, 3rem); }
 .intro h1 {
   color: var(--bark);
-  font: 400 clamp(4rem, 8.4vw, 8.6rem)/.83 var(--serif);
+  font: 400 clamp(3.1rem, 7.3vw, 7.6rem)/.87 var(--serif);
   margin: 0 0 1.75rem;
   letter-spacing: -.075em;
 }
@@ -69,6 +80,8 @@ h1:focus { outline: none; }
 .canopy { grid-column: 2; grid-row: 1 / -1; }
 .oak { display: block; width: min(100%, 34rem); margin-inline: auto; overflow: visible; }
 .oak-stem { fill: var(--bark); opacity: .8; }
+.oak-outline { fill: none; stroke: var(--bark); stroke-width: 1.4; opacity: .75; pointer-events: none; }
+.oak-veins { fill: none; stroke: var(--bark); stroke-width: 1.1; opacity: .26; stroke-linecap: round; pointer-events: none; }
 .tone-ochre { --tile-fill: var(--ochre); --tile-ink: #291a0a; }
 .tone-cream { --tile-fill: var(--paper); --tile-ink: var(--bark); }
 .tone-moss { --tile-fill: var(--moss); --tile-ink: #fff7e9; }
@@ -76,26 +89,18 @@ h1:focus { outline: none; }
 .project-lobe { color: var(--tile-ink); cursor: pointer; }
 .project-lobe:focus { outline: none; }
 .lobe-shape {
-  fill: var(--tile-fill);
-  stroke: #53341658;
-  stroke-width: 1;
+  fill: color-mix(in srgb, var(--tile-fill) 95%, var(--light));
+  stroke: var(--paper);
+  stroke-width: 5;
   stroke-linejoin: round;
   transition: fill .2s ease, stroke-width .2s ease, filter .2s ease;
 }
-.lobe-label {
-  fill: currentColor;
-  text-anchor: middle;
-  font-size: 17px;
-  font-weight: 730;
-  letter-spacing: -.025em;
-}
-.lobe-icon, .lobe-label { pointer-events: none; }
+.lobe-icon { pointer-events: none; }
 .project-lobe:hover, .project-lobe:focus-visible { color: var(--ink); }
 .project-lobe:hover .lobe-shape, .project-lobe:focus-visible .lobe-shape {
   fill: var(--light);
   stroke: var(--bark);
-  stroke-width: 2.4;
-  filter: drop-shadow(0 3px 4px #53341630);
+  stroke-width: 6;
 }
 .socials {
   grid-column: 1;
@@ -120,7 +125,7 @@ h1:focus { outline: none; }
 .social-leaf:nth-child(2) { --tilt: 12deg; margin-top: 2.8rem; }
 .social-leaf:nth-child(3) { --tilt: 42deg; }
 .social-shape { fill: var(--tile-fill); }
-.social-vein { stroke: var(--tile-ink); stroke-width: 1.2; opacity: .36; }
+.social-vein { fill: none; stroke: var(--tile-ink); stroke-width: 6; opacity: .23; }
 .social-icon { color: var(--tile-ink); }
 .social-leaf:hover, .social-leaf:focus-visible { text-decoration: underline; }
 .social-leaf:hover svg, .social-leaf:focus-visible svg { rotate: calc(var(--tilt) - 10deg); }
@@ -199,8 +204,8 @@ h1:focus { outline: none; }
   .topbar { min-height: 4rem; }
   .garden { display: flex; flex-direction: column; gap: 1.35rem; padding: 2.3rem 0 2rem; }
   .intro { align-self: flex-start; padding-left: 0; }
-  .intro h1 { font-size: clamp(3.2rem, 11vw, 5.65rem); margin-bottom: .85rem; }
-  .intro h1 em { display: inline; margin-inline-start: .06em; }
+  .oak-tree { width: 100%; left: 50%; top: 24%; opacity: .26; }
+  .intro h1 { font-size: clamp(2.9rem, 10vw, 4.8rem); margin-bottom: .85rem; }
   .intro .hint { margin-top: .3rem; }
   .canopy { width: min(100%, 28rem); }
   .socials { align-self: center; margin: 0; gap: 1.1rem; }

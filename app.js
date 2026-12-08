@@ -52,9 +52,15 @@ function link(label, href, className) {
 }
 
 const oak = svgElement("svg", {
-  viewBox: "42 12 484 648", class: "oak", role: "group", "aria-label": "Oak leaf project index"
+  viewBox: "0 10 560 650", class: "oak", role: "group", "aria-label": "Red oak leaf project index"
 });
 oak.append(svgElement("path", { d: oakStem, class: "oak-stem", "aria-hidden": "true" }));
+const clip = svgElement("clipPath", { id: "red-oak-edge" });
+clip.append(svgElement("path", { d: redOakOutline }));
+const definitions = svgElement("defs");
+definitions.append(clip);
+const blade = svgElement("g", { "clip-path": "url(#red-oak-edge)" });
+oak.append(definitions, blade);
 const projectsById = new Map(projects.map((project) => [project.id, project]));
 
 for (const tile of oakTiles) {
@@ -66,29 +72,28 @@ for (const tile of oakTiles) {
   const tooltip = svgElement("title");
   tooltip.textContent = project.name;
   const position = svgElement("g", {
-    transform: `translate(${tile.x - 16} ${tile.y - 27}) scale(1.33)`,
+    transform: `translate(${tile.x - 26} ${tile.y - 26}) scale(2.17)`,
     class: "lobe-icon", "aria-hidden": "true"
   });
   position.append(iconShape(iconPaths[project.icon]));
-  const label = svgElement("text", { x: tile.x, y: tile.y + 20, class: "lobe-label", "aria-hidden": "true" });
-  tile.label.forEach((line, index) => {
-    const span = svgElement("tspan", { x: tile.x, dy: index === 0 ? 0 : 17 });
-    span.textContent = line;
-    label.append(span);
-  });
-  item.append(tooltip, svgElement("path", { d: tile.path, class: "lobe-shape" }), position, label);
-  oak.append(item);
+  item.append(tooltip, svgElement("path", { d: tile.path, class: "lobe-shape" }), position);
+  blade.append(item);
 }
+const veins = svgElement("g", { class: "oak-veins", "aria-hidden": "true", "clip-path": "url(#red-oak-edge)" });
+veins.append(...redOakVeins.map((d) => svgElement("path", { d })));
+oak.append(veins, svgElement("path", { d: redOakOutline, class: "oak-outline", "aria-hidden": "true" }));
 document.querySelector("#canopy").append(oak);
 
 for (const social of socials) {
   const item = link(social.label, social.url, "social-leaf tone-" + social.tone);
-  const leaf = svgElement("svg", { viewBox: "0 0 90 87", "aria-hidden": "true" });
-  const badge = svgElement("g", { class: "social-icon", transform: "translate(36 26) scale(.9)" });
+  const leaf = svgElement("svg", { viewBox: "0 10 560 650", "aria-hidden": "true" });
+  const badge = svgElement("g", { class: "social-icon", transform: "translate(214 257) scale(5.4)" });
   badge.append(iconShape(social.icon));
   leaf.append(
-    svgElement("path", { d: socialLeaf, class: "social-shape" }),
-    svgElement("path", { d: socialVein, class: "social-vein", fill: "none" }),
+    svgElement("path", { d: oakStem, class: "social-shape" }),
+    svgElement("path", { d: redOakOutline, class: "social-shape" }),
+    svgElement("path", { d: "M329 25C310 128 285 355 257 581", class: "social-vein" }),
+    ...redOakVeins.slice(0, 2).map((d) => svgElement("path", { d, class: "social-vein" })),
     badge
   );
   item.prepend(leaf);
@@ -124,13 +129,13 @@ function render() {
   catalog.hidden = Boolean(activeProject);
   detail.hidden = !activeProject;
   if (!activeProject) {
-    document.title = "Agentic Apps · KingQueue";
+    document.title = "Agentic Ecosystems · KingQueue";
     if (previous) document.querySelector("#entry-" + previous.id).focus();
     return;
   }
 
   const project = activeProject;
-  document.title = project.name + " · Agentic Apps";
+  document.title = project.name + " · Agentic Ecosystems";
   title.textContent = project.name;
   document.querySelector("#project-category").textContent = project.kind;
   document.querySelector("#project-summary").textContent = project.summary;
