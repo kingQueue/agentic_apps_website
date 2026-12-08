@@ -13,25 +13,28 @@ const iconPaths = {
 
 const catalog = document.querySelector("#catalog");
 const detail = document.querySelector("#detail");
-const timeline = document.querySelector("#timeline");
 const title = document.querySelector("#project-title");
 const preview = document.querySelector("#preview");
 const links = document.querySelector("#project-links");
-const monthAndYear = new Intl.DateTimeFormat("en", { month: "short", year: "numeric", timeZone: "UTC" });
+const svgNamespace = "http://www.w3.org/2000/svg";
 let activeProject = null;
 
+function svgElement(tag, attributes = {}) {
+  const node = document.createElementNS(svgNamespace, tag);
+  for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+  return node;
+}
+
+function iconShape(path) {
+  return svgElement("path", {
+    d: path, fill: "none", stroke: "currentColor", "stroke-width": 1.6,
+    "stroke-linecap": "round", "stroke-linejoin": "round"
+  });
+}
+
 function icon(project) {
-  const namespace = "http://www.w3.org/2000/svg";
-  const svg = document.createElementNS(namespace, "svg");
-  svg.setAttribute("viewBox", "0 0 24 24");
-  svg.setAttribute("aria-hidden", "true");
-  const path = document.createElementNS(namespace, "path");
-  path.setAttribute("d", iconPaths[project.icon]);
-  path.setAttribute("fill", "none");
-  path.setAttribute("stroke", "currentColor");
-  path.setAttribute("stroke-width", "1.45");
-  path.setAttribute("stroke-linecap", "square");
-  svg.append(path);
+  const svg = svgElement("svg", { viewBox: "0 0 24 24", "aria-hidden": "true" });
+  svg.append(iconShape(iconPaths[project.icon]));
   return svg;
 }
 
@@ -48,20 +51,48 @@ function link(label, href, className) {
   return node;
 }
 
-for (const project of projects) {
-  const row = element("li", "entry");
-  const item = link("", "#" + project.id);
-  item.id = "entry-" + project.id;
-  const tile = element("span", "tile");
-  tile.style.setProperty("--accent", project.accent);
-  tile.append(icon(project));
-  const copy = element("span", "entry-copy");
-  const date = element("time", "", monthAndYear.format(new Date(project.date)));
-  date.dateTime = project.date;
-  copy.append(date, element("strong", "", project.name));
-  item.append(tile, copy);
-  row.append(item);
-  timeline.append(row);
+const oak = svgElement("svg", {
+  viewBox: "42 12 484 648", class: "oak", role: "group", "aria-label": "Oak leaf project index"
+});
+oak.append(svgElement("path", { d: oakStem, class: "oak-stem", "aria-hidden": "true" }));
+const projectsById = new Map(projects.map((project) => [project.id, project]));
+
+for (const tile of oakTiles) {
+  const project = projectsById.get(tile.project);
+  const item = svgElement("a", {
+    href: "#" + project.id, id: "entry-" + project.id,
+    class: "project-lobe tone-" + tile.tone, "aria-label": project.name
+  });
+  const tooltip = svgElement("title");
+  tooltip.textContent = project.name;
+  const position = svgElement("g", {
+    transform: `translate(${tile.x - 16} ${tile.y - 27}) scale(1.33)`,
+    class: "lobe-icon", "aria-hidden": "true"
+  });
+  position.append(iconShape(iconPaths[project.icon]));
+  const label = svgElement("text", { x: tile.x, y: tile.y + 20, class: "lobe-label", "aria-hidden": "true" });
+  tile.label.forEach((line, index) => {
+    const span = svgElement("tspan", { x: tile.x, dy: index === 0 ? 0 : 17 });
+    span.textContent = line;
+    label.append(span);
+  });
+  item.append(tooltip, svgElement("path", { d: tile.path, class: "lobe-shape" }), position, label);
+  oak.append(item);
+}
+document.querySelector("#canopy").append(oak);
+
+for (const social of socials) {
+  const item = link(social.label, social.url, "social-leaf tone-" + social.tone);
+  const leaf = svgElement("svg", { viewBox: "0 0 90 87", "aria-hidden": "true" });
+  const badge = svgElement("g", { class: "social-icon", transform: "translate(36 26) scale(.9)" });
+  badge.append(iconShape(social.icon));
+  leaf.append(
+    svgElement("path", { d: socialLeaf, class: "social-shape" }),
+    svgElement("path", { d: socialVein, class: "social-vein", fill: "none" }),
+    badge
+  );
+  item.prepend(leaf);
+  document.querySelector("#socials").append(item);
 }
 
 function buildPreview(project) {
@@ -89,8 +120,7 @@ function buildPreview(project) {
 
 function render() {
   const previous = activeProject;
-  const id = location.hash.slice(1);
-  activeProject = projects.find((project) => project.id === id);
+  activeProject = projectsById.get(location.hash.slice(1));
   catalog.hidden = Boolean(activeProject);
   detail.hidden = !activeProject;
   if (!activeProject) {
@@ -105,7 +135,7 @@ function render() {
   document.querySelector("#project-category").textContent = project.kind;
   document.querySelector("#project-summary").textContent = project.summary;
   const projectIcon = document.querySelector("#project-icon");
-  projectIcon.style.setProperty("--accent", project.accent);
+  projectIcon.className = "tile tone-" + oakTiles.find((tile) => tile.project === project.id).tone;
   projectIcon.replaceChildren(icon(project));
   buildPreview(project);
   links.replaceChildren();
