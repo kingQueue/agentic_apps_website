@@ -51,53 +51,40 @@ function link(label, href, className) {
   return node;
 }
 
-const oak = svgElement("svg", {
-  viewBox: "0 10 560 650", class: "oak", role: "group", "aria-label": "Red oak leaf project index"
-});
-oak.append(svgElement("path", { d: oakStem, class: "oak-stem", "aria-hidden": "true" }));
-const clip = svgElement("clipPath", { id: "red-oak-edge" });
-clip.append(svgElement("path", { d: redOakOutline }));
-const definitions = svgElement("defs");
-definitions.append(clip);
-const blade = svgElement("g", { "clip-path": "url(#red-oak-edge)" });
-oak.append(definitions, blade);
 const projectsById = new Map(projects.map((project) => [project.id, project]));
+const leafField = document.querySelector("#canopy");
+const acornCluster = document.querySelector("#socials");
 
-for (const tile of oakTiles) {
-  const project = projectsById.get(tile.project);
-  const item = svgElement("a", {
-    href: "#" + project.id, id: "entry-" + project.id,
-    class: "project-lobe tone-" + tile.tone, "aria-label": project.name
-  });
-  const tooltip = svgElement("title");
-  tooltip.textContent = project.name;
-  const position = svgElement("g", {
-    transform: `translate(${tile.x - 26} ${tile.y - 26}) scale(2.17)`,
-    class: "lobe-icon", "aria-hidden": "true"
-  });
-  position.append(iconShape(iconPaths[project.icon]));
-  item.append(tooltip, svgElement("path", { d: tile.path, class: "lobe-shape" }), position);
-  blade.append(item);
-}
-const veins = svgElement("g", { class: "oak-veins", "aria-hidden": "true", "clip-path": "url(#red-oak-edge)" });
-veins.append(...redOakVeins.map((d) => svgElement("path", { d })));
-oak.append(veins, svgElement("path", { d: redOakOutline, class: "oak-outline", "aria-hidden": "true" }));
-document.querySelector("#canopy").append(oak);
+projects.forEach((project, index) => {
+  const [specimen, angle] = leafPoses[index % leafPoses.length];
+  const item = element("li", "leaf-position");
+  const entry = link("", "#" + project.id, "project-leaf");
+  entry.id = "entry-" + project.id;
+  entry.style.setProperty("--tilt", angle + "deg");
+  const name = element("span", "leaf-name", project.name);
+  const illustration = element("span", "leaf-illustration");
+  const leaf = element("img", "specimen");
+  leaf.src = "./assets/engraved-leaf-" + specimen + ".webp";
+  leaf.alt = "";
+  leaf.width = 400;
+  leaf.height = 400;
+  leaf.decoding = "async";
+  const badge = element("span", "leaf-logo");
+  badge.setAttribute("aria-hidden", "true");
+  badge.append(icon(project));
+  illustration.append(leaf, badge);
+  entry.append(name, illustration);
+  item.append(entry);
+  leafField.append(item);
+});
 
 for (const social of socials) {
-  const item = link(social.label, social.url, "social-leaf tone-" + social.tone);
-  const leaf = svgElement("svg", { viewBox: "0 10 560 650", "aria-hidden": "true" });
-  const badge = svgElement("g", { class: "social-icon", transform: "translate(214 257) scale(5.4)" });
-  badge.append(iconShape(social.icon));
-  leaf.append(
-    svgElement("path", { d: oakStem, class: "social-shape" }),
-    svgElement("path", { d: redOakOutline, class: "social-shape" }),
-    svgElement("path", { d: "M329 25C310 128 285 355 257 581", class: "social-vein" }),
-    ...redOakVeins.slice(0, 2).map((d) => svgElement("path", { d, class: "social-vein" })),
-    badge
-  );
-  item.prepend(leaf);
-  document.querySelector("#socials").append(item);
+  const item = link("", social.url, "social-acorn");
+  item.setAttribute("aria-label", social.label);
+  const logo = svgElement("svg", { viewBox: "0 0 24 24", "aria-hidden": "true" });
+  logo.append(iconShape(social.icon));
+  item.append(logo);
+  acornCluster.append(item);
 }
 
 function buildPreview(project) {
@@ -140,7 +127,6 @@ function render() {
   document.querySelector("#project-category").textContent = project.kind;
   document.querySelector("#project-summary").textContent = project.summary;
   const projectIcon = document.querySelector("#project-icon");
-  projectIcon.className = "tile tone-" + oakTiles.find((tile) => tile.project === project.id).tone;
   projectIcon.replaceChildren(icon(project));
   buildPreview(project);
   links.replaceChildren();
