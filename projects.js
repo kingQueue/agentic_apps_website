@@ -7,11 +7,21 @@ const projects = [
     alt: "Software Factory’s pixel-art lab with worker stations and an event feed."
   },
   {
+    id: "carepath-ai", name: "CarePath AI",
+    kind: "Discharge-planning demo", icon: "medical", repo: "carepathai",
+    summary: "A healthcare operations demo that drafts discharge plans from synthetic patient records. Clinicians can review evidence, edit the draft, and approve the workflow at checkpoints.",
+    image: "carepath-ai.png", caption: "CarePath AI’s public project and architecture site",
+    alt: "CarePath AI project homepage introducing its clinician-reviewed discharge planning workflow.",
+    url: "https://kingqueue.github.io/carepathai/", action: "Open website",
+    related: "healthcare-operations"
+  },
+  {
     id: "healthcare-operations", name: "Healthcare Operations MCP", date: "2026-12-03",
     kind: "Backend service", icon: "service", repo: "healthcare_ops_mcp",
     summary: "A read-only MCP service for CarePath. It gives the app access to synthetic patient records, medication allergies, and scheduling data.",
     image: "healthcare-schema.png", caption: "Healthcare Operations MCP tool reference",
-    alt: "The tool reference listing the service’s read-only tools and their purposes."
+    alt: "The tool reference listing the service’s read-only tools and their purposes.",
+    related: "carepath-ai"
   },
   {
     id: "management-pipeline", name: "Agentic Management Pipeline", date: "2026-11-27",

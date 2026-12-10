@@ -69,10 +69,7 @@ projects.forEach((project, index) => {
   leaf.width = 400;
   leaf.height = 400;
   leaf.decoding = "async";
-  const badge = element("span", "leaf-logo");
-  badge.setAttribute("aria-hidden", "true");
-  badge.append(icon(project));
-  illustration.append(leaf, badge);
+  illustration.append(leaf);
   entry.append(name, illustration);
   item.append(entry);
   leafField.append(item);
@@ -81,8 +78,17 @@ projects.forEach((project, index) => {
 for (const social of socials) {
   const item = link("", social.url, "social-acorn");
   item.setAttribute("aria-label", social.label);
-  const logo = svgElement("svg", { viewBox: "0 0 24 24", "aria-hidden": "true" });
-  logo.append(iconShape(social.icon));
+  const logo = svgElement("svg", { viewBox: "0 0 32 32", "aria-hidden": "true" });
+  const hatchId = "engraved-" + social.label.toLowerCase();
+  const hatch = svgElement("pattern", { id: hatchId, width: 2.1, height: 2.1, patternUnits: "userSpaceOnUse" });
+  hatch.append(svgElement("path", { d: "M-1 1L1-1M0 2.1L2.1 0M1.1 3.1L3.1 1.1", stroke: "currentColor", "stroke-width": .65 }));
+  const defs = svgElement("defs");
+  defs.append(hatch);
+  logo.append(defs, svgElement("path", {
+    d: social.icon, fill: "url(#" + hatchId + ")", "fill-rule": "evenodd",
+    stroke: "currentColor", "stroke-width": .9, "stroke-linejoin": "round"
+  }));
+  logo.append(svgElement("path", { d: social.detail, fill: "none", stroke: "currentColor", "stroke-width": .75, "stroke-linecap": "round" }));
   item.append(logo);
   acornCluster.append(item);
 }
@@ -116,13 +122,13 @@ function render() {
   catalog.hidden = Boolean(activeProject);
   detail.hidden = !activeProject;
   if (!activeProject) {
-    document.title = "Agentic Ecosystems · KingQueue";
+    document.title = "Nexus Agentium · KingQueue";
     if (previous) document.querySelector("#entry-" + previous.id).focus();
     return;
   }
 
   const project = activeProject;
-  document.title = project.name + " · Agentic Ecosystems";
+  document.title = project.name + " · Nexus Agentium";
   title.textContent = project.name;
   document.querySelector("#project-category").textContent = project.kind;
   document.querySelector("#project-summary").textContent = project.summary;
@@ -132,6 +138,8 @@ function render() {
   links.replaceChildren();
   if (project.url) links.append(link(project.action, project.url, "primary"));
   links.append(link("View source", "https://github.com/kingQueue/" + project.repo));
+  const related = projectsById.get(project.related);
+  if (related) links.append(link(related.name, "#" + related.id));
   window.scrollTo(0, 0);
   title.focus({ preventScroll: true });
 }
