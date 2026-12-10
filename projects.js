@@ -8,7 +8,7 @@ const projects = [
   },
   {
     id: "carepath-ai", name: "CarePath AI",
-    kind: "Discharge-planning demo", icon: "medical", repo: "carepathai",
+    kind: "Discharge-planning demo", icon: "care", repo: "carepathai",
     summary: "A healthcare operations demo that drafts discharge plans from synthetic patient records. Clinicians can review evidence, edit the draft, and approve the workflow at checkpoints.",
     image: "carepath-ai.png", caption: "CarePath AI’s public project and architecture site",
     alt: "CarePath AI project homepage introducing its clinician-reviewed discharge planning workflow.",

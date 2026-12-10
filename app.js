@@ -1,18 +1,6 @@
-const iconPaths = {
-  factory: "M3 21V11l6 3v-4l6 3V8h6v13H3z M17 8V4h3v4 M7 17h1m3 0h1m3 0h1",
-  service: "M4 4h16v5H4z M4 15h16v5H4z M8 6.5h.1m-.1 11h.1 M12 9v6 M2 12h4m12 0h4",
-  graph: "M9 3h6v6H9z M2 15h6v6H2z M16 15h6v6h-6z M12 9v3m-7 3v-3h14v3",
-  world: "M8 3h8l5 5v8l-5 5H8l-5-5V8z M3 12h18M12 3l-3 5v8l3 5m0-18 3 5v8l-3 5",
-  draw: "M3 16 15 4l5 5L8 21H3z M12 7l5 5M4 16l4 4 M14 21h7",
-  medical: "M9 3h6v6h6v6h-6v6H9v-6H3V9h6z M12 10v4m-2-2h4",
-  circuit: "M7 7h10v10H7z M10 10h4v4h-4z M9 3v4m6-4v4M9 17v4m6-4v4M3 9h4m-4 6h4m10-6h4m-4 6h4",
-  chat: "M3 4h18v12H11l-5 4v-4H3z M7 10h.2m4.8 0h.2m4.8 0h.2",
-  robot: "M5 8h14v11H5z M2 11v5m20-5v5M12 4v4m-2-4h4M9 12h.2m5.6 0h.2M9 16h6",
-  sprout: "M12 21v-9m0 4H8l-5-5V7h4l5 5m0 1h4l5-5V4h-4l-5 5v3M6 21h12"
-};
-
 const catalog = document.querySelector("#catalog");
 const detail = document.querySelector("#detail");
+const detailPanel = detail.querySelector(".split");
 const title = document.querySelector("#project-title");
 const preview = document.querySelector("#preview");
 const links = document.querySelector("#project-links");
@@ -25,16 +13,21 @@ function svgElement(tag, attributes = {}) {
   return node;
 }
 
-function iconShape(path) {
-  return svgElement("path", {
-    d: path, fill: "none", stroke: "currentColor", "stroke-width": 1.6,
-    "stroke-linecap": "round", "stroke-linejoin": "round"
-  });
-}
-
-function icon(project) {
-  const svg = svgElement("svg", { viewBox: "0 0 24 24", "aria-hidden": "true" });
-  svg.append(iconShape(iconPaths[project.icon]));
+function engraving({ icon, detail }, name) {
+  const svg = svgElement("svg", { viewBox: "0 0 32 32", "aria-hidden": "true" });
+  const hatchId = "engraved-" + name;
+  const hatch = svgElement("pattern", { id: hatchId, width: 2.1, height: 2.1, patternUnits: "userSpaceOnUse" });
+  hatch.append(svgElement("path", { d: "M-1 1L1-1M0 2.1L2.1 0M1.1 3.1L3.1 1.1", stroke: "currentColor", "stroke-width": .65 }));
+  const defs = svgElement("defs");
+  defs.append(hatch);
+  svg.append(
+    defs,
+    svgElement("path", {
+      d: icon, fill: "url(#" + hatchId + ")", "fill-rule": "evenodd",
+      stroke: "currentColor", "stroke-width": .85, "stroke-linejoin": "round"
+    }),
+    svgElement("path", { d: detail, fill: "none", stroke: "currentColor", "stroke-width": .7, "stroke-linecap": "round" })
+  );
   return svg;
 }
 
@@ -78,18 +71,7 @@ projects.forEach((project, index) => {
 for (const social of socials) {
   const item = link("", social.url, "social-acorn");
   item.setAttribute("aria-label", social.label);
-  const logo = svgElement("svg", { viewBox: "0 0 32 32", "aria-hidden": "true" });
-  const hatchId = "engraved-" + social.label.toLowerCase();
-  const hatch = svgElement("pattern", { id: hatchId, width: 2.1, height: 2.1, patternUnits: "userSpaceOnUse" });
-  hatch.append(svgElement("path", { d: "M-1 1L1-1M0 2.1L2.1 0M1.1 3.1L3.1 1.1", stroke: "currentColor", "stroke-width": .65 }));
-  const defs = svgElement("defs");
-  defs.append(hatch);
-  logo.append(defs, svgElement("path", {
-    d: social.icon, fill: "url(#" + hatchId + ")", "fill-rule": "evenodd",
-    stroke: "currentColor", "stroke-width": .9, "stroke-linejoin": "round"
-  }));
-  logo.append(svgElement("path", { d: social.detail, fill: "none", stroke: "currentColor", "stroke-width": .75, "stroke-linecap": "round" }));
-  item.append(logo);
+  item.append(engraving(social, social.label.toLowerCase()));
   acornCluster.append(item);
 }
 
@@ -133,7 +115,7 @@ function render() {
   document.querySelector("#project-category").textContent = project.kind;
   document.querySelector("#project-summary").textContent = project.summary;
   const projectIcon = document.querySelector("#project-icon");
-  projectIcon.replaceChildren(icon(project));
+  projectIcon.replaceChildren(engraving(projectEngravings[project.icon], project.id));
   buildPreview(project);
   links.replaceChildren();
   if (project.url) links.append(link(project.action, project.url, "primary"));
@@ -145,4 +127,15 @@ function render() {
 }
 
 window.addEventListener("hashchange", render);
+document.addEventListener("click", (event) => {
+  if (activeProject && !detailPanel.contains(event.target) && !event.target.closest("a, button, input")) {
+    location.hash = "apps";
+  }
+});
+document.addEventListener("keydown", (event) => {
+  if (activeProject && event.key === "Escape" && !event.defaultPrevented) {
+    event.preventDefault();
+    location.hash = "apps";
+  }
+});
 render();
