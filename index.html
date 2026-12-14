@@ -7,11 +7,13 @@
   <meta name="theme-color" content="#eedfc7">
   <title>Nexus Agentium · KingQueue</title>
   <link rel="icon" href="./assets/nexus-acorn-mark.png" type="image/png">
-  <link rel="stylesheet" href="./styles.css?v=engraved-details">
+  <link rel="stylesheet" href="./styles.css?v=site-prompt">
   <script defer src="./projects.js?v=red-red-oak"></script>
   <script defer src="./leaf.js?v=nexus"></script>
   <script defer src="./project-engravings.js?v=red-red-oak"></script>
   <script defer src="./app.js?v=engraved-details"></script>
+  <script defer src="./site-prompt.js"></script>
+  <script defer src="./prompt-dialog.js"></script>
 </head>
 <body>
   <img class="grove-art" src="./assets/engraved-grove.webp" alt="" fetchpriority="high">
@@ -24,7 +26,12 @@
         <div class="engraving">
           <div class="intro">
             <h1 id="catalog-title" tabindex="-1">Nexus <span>Agentium</span></h1>
-            <p>growing resilient solutions</p>
+            <div class="intro-tagline">
+              <p>growing resilient solutions</p>
+              <button id="open-site-prompt" class="prompt-acorn" type="button" aria-label="View the site design prompt" aria-haspopup="dialog" aria-controls="site-prompt">
+                <img src="./assets/nexus-acorn-mark.png" alt="" width="36" height="36">
+              </button>
+            </div>
           </div>
           <ul class="leaf-field" id="canopy" aria-label="Projects"></ul>
           <footer class="acorn-footer">
@@ -50,5 +57,37 @@
       </section>
     </main>
   </div>
+  <dialog id="site-prompt" aria-labelledby="prompt-title">
+    <div class="prompt-heading">
+      <h2 id="prompt-title">The site prompt</h2>
+      <form method="dialog"><button type="submit" autofocus>Close</button></form>
+    </div>
+    <p>The design brief combines the instructions from each iteration. The image-generation prompts follow as originally written.</p>
+    <div class="prompt-actions">
+      <button id="copy-site-prompt" type="button">Copy full prompt</button>
+      <span id="prompt-copy-status" role="status"></span>
+    </div>
+    <pre id="prompt-text" tabindex="0" aria-label="Design and artwork prompts"></pre>
+    <h3>Palette</h3>
+    <ul class="prompt-palette">
+      <li><span style="--swatch: #CE7F20"></span>Ochre <code>#CE7F20</code></li>
+      <li><span style="--swatch: #EEDFC7"></span>Parchment <code>#EEDFC7</code></li>
+      <li><span style="--swatch: #607938"></span>Olive <code>#607938</code></li>
+      <li><span style="--swatch: #533416"></span>Bark <code>#533416</code></li>
+    </ul>
+    <h3>Image sources</h3>
+    <ul class="prompt-sources">
+      <li><a href="https://www.doreillustrations.com/Raven/raven010.html">Doré’s illustration for <i>The Raven</i></a> inspired the lighting and engraving.</li>
+      <li><a href="https://www.loc.gov/item/10002262/"><i>The Doré Bible Gallery</i></a> provides context for the supplied book-cover typography reference.</li>
+      <li><a href="https://www.dnr.state.mn.us/trees/red-oak.html">Minnesota DNR’s northern red oak reference</a> supplemented the supplied leaf and acorn photographs.</li>
+      <li><a href="https://colorhunt.co/palette/ce7f20eedfc7607938533416">Color Hunt palette</a></li>
+    </ul>
+    <h3>Sample artwork</h3>
+    <div class="prompt-art">
+      <figure><a href="./assets/engraved-grove.webp"><img src="./assets/engraved-grove.webp" alt="Engraved oak above a misty clearing" loading="lazy"></a><figcaption>Oak grove</figcaption></figure>
+      <figure><a href="./assets/engraved-leaf-1.webp"><img src="./assets/engraved-leaf-1.webp" alt="Engraved ochre red oak leaf" loading="lazy"></a><figcaption>Red oak leaf</figcaption></figure>
+      <figure><a href="./assets/nexus-acorn-cluster.webp"><img src="./assets/nexus-acorn-cluster.webp" alt="Three engraved acorns arranged in a cluster" loading="lazy"></a><figcaption>Acorn cluster</figcaption></figure>
+    </div>
+  </dialog>
 </body>
 </html>
