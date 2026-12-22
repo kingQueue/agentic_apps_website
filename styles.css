@@ -324,6 +324,8 @@ h1:focus { outline: none; }
   margin-bottom: 1.05rem;
 }
 .project-emblem svg { display: block; width: 100%; }
+.project-emblem.has-logo { width: min(12rem, 100%); }
+.project-emblem img { display: block; width: 100%; height: auto; }
 .category { margin: 0 0 .55rem; color: var(--deep-moss); font-size: .9rem; font-weight: 700; }
 .description h1 { font: 700 clamp(1.85rem, 4.3vw, 3.8rem)/1.07 var(--display); letter-spacing: -.035em; margin: 0; color: var(--bark); text-wrap: balance; }
 .summary { max-width: 42ch; line-height: 1.65; margin: 1.3rem 0 1.8rem; font-size: 1.06rem; }

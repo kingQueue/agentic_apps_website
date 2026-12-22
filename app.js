@@ -115,7 +115,22 @@ function render() {
   document.querySelector("#project-category").textContent = project.kind;
   document.querySelector("#project-summary").textContent = project.summary;
   const projectIcon = document.querySelector("#project-icon");
-  projectIcon.replaceChildren(engraving(projectEngravings[project.icon], project.id));
+  projectIcon.classList.toggle("has-logo", Boolean(project.logo));
+  if (project.logo) {
+    const image = element("img");
+    image.src = "./assets/" + project.logo;
+    image.alt = project.name + " logo";
+    image.width = 1254;
+    image.height = 1254;
+    const fullSize = link("", image.src);
+    fullSize.setAttribute("aria-label", "Open full-size " + project.name + " logo");
+    fullSize.append(image);
+    projectIcon.removeAttribute("aria-hidden");
+    projectIcon.replaceChildren(fullSize);
+  } else {
+    projectIcon.setAttribute("aria-hidden", "true");
+    projectIcon.replaceChildren(engraving(projectEngravings[project.icon], project.id));
+  }
   buildPreview(project);
   links.replaceChildren();
   if (project.url) links.append(link(project.action, project.url, "primary"));

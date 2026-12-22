@@ -2,6 +2,7 @@ const projects = [
   {
     id: "red-red-oak", name: "Red Red Oak", date: "2026-12-11",
     kind: "Container security action", icon: "shield", repo: "Red-Red-Oak",
+    logo: "red-red-oak-logo.png",
     summary: "Scans Docker images with Trivy before they are pushed and traces each vulnerability to the base image, a Dockerfile line, or a package manifest. Rule-based fixes run first, an optional AI model handles the rest, and every fix is rebuilt and rescanned.",
     terminal: "- uses: actions/checkout@v5\n- uses: kingQueue/Red-Red-Oak@v1\n  with:\n    mode: fix          # or scan\n    dockerfile: Dockerfile\n    ai-api-key: ${{ secrets.GEMINI_API_KEY }}",
     caption: "Adding the action to a GitHub Actions workflow",
