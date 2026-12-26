@@ -21,7 +21,8 @@ const projects = [
     summary: "A healthcare operations demo that drafts discharge plans from synthetic patient records. Clinicians can review evidence, edit the draft, and approve the workflow at checkpoints.",
     image: "carepath-ai.png", caption: "CarePath AI’s public project and architecture site",
     alt: "CarePath AI project homepage introducing its clinician-reviewed discharge planning workflow.",
-    url: "https://kingqueue.github.io/carepathai/", action: "Open website",
+    url: "https://kingqueue.github.io/carepath_website/", action: "Open website",
+    demo: "https://kingqueue.github.io/carepath_website/#demo",
     related: "healthcare-operations"
   },
   {

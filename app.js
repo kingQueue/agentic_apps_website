@@ -134,6 +134,7 @@ function render() {
   buildPreview(project);
   links.replaceChildren();
   if (project.url) links.append(link(project.action, project.url, "primary"));
+  if (project.demo) links.append(link("Watch demo", project.demo));
   links.append(link("View source", "https://github.com/kingQueue/" + project.repo));
   const related = projectsById.get(project.related);
   if (related) links.append(link(related.name, "#" + related.id));
