@@ -1,5 +1,9 @@
 // Each emblem pairs etched shadow shapes with open strokes for the fine detail.
 const projectEngravings = {
+  phone: {
+    icon: "M8 2H20Q23 2 23 5V13H20V6H8V23H15V28H8Q5 28 5 25V5Q5 2 8 2ZM22 15H26V21H30L24 28L18 21H22Z",
+    detail: "M12 4h4M11 25.5h2M10 9h3v3h-3zM15 9h3v3h-3zM10 14h3v3h-3zM15 15h3M15 18h2M17 30h14"
+  },
   factory: {
     icon: "M3 27V15L10 18V12L17 17V12L22 15L23 5H27L29 27ZM6 21V24H9V21ZM12 21V24H15V21ZM18 21V24H21V21ZM24 21V24H27V21Z",
     detail: "M2 29H30M22 8H28M25 3c-1-2-4-3-6-2M27 13l1 6M5 19L8 20"
