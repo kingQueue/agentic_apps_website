@@ -2,7 +2,7 @@ const projects = [
   {
     id: "phonedrop", name: "PhoneDrop", date: "2026-12-30",
     kind: "Phone-to-computer file transfer", icon: "phone", repo: "PhoneDrop",
-    summary: "Scan a QR code on your computer, pick photos, videos, music, or any other file on your phone, and leave it on the desk. Files travel over your own Wi-Fi, dropped connections resume, and everything arrives as one checked zip. Runs on Windows, Mac, and Chromebooks with Linux.",
+    summary: "Scan a QR code on your computer, pick photos, videos, music, or any other file on your phone, and leave it on the desk. Files travel over your own Wi-Fi, dropped connections resume, and everything arrives as one checked zip. On the computer, you can draw on a photo, such as a 3D print that needs fixing, and add numbered notes to give to Claude or Codex. Runs on Windows, Mac, and Chromebooks with Linux.",
     image: "phonedrop.png", caption: "Receiving files, with the code for the phone to scan",
     alt: "PhoneDrop’s computer page with a QR code, one transfer in progress, and one finished zip.",
     url: "https://github.com/kingQueue/PhoneDrop#download", action: "Download"
